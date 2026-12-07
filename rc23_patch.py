@@ -155,7 +155,7 @@ rep(k,'''                if(p.mode==Mode.MANUAL_R && !e.paused(SystemClock.elaps
                 ocrStatus?.text=ocrLatest
                 when(d){'''.replace(r'\$', '$'))
 rep(k,'        val tile=128\n        val pad=20','        val tile=192\n        val pad=24')
-rep(k,'val radius=kotlin.math.max(6,(minOf(b.width,b.height)*.012).toInt())','val radius=kotlin.math.max(6,(minOf(b.width,b.height)*(if(a.kind==Kind.SKILL).022 else .012)).toInt())')
+rep(k,'val radius=kotlin.math.max(6,(minOf(b.width,b.height)*.012).toInt())\n                actions.forEachIndexed{i,a->','actions.forEachIndexed{i,a->\n                    val radius=kotlin.math.max(6,(minOf(b.width,b.height)*(if(a.kind==Kind.SKILL).022 else .012)).toInt())')
 rep(k,'a.name+": "+CooldownText.label(reading.cooldowns[a.id])+" / "+(if(match && CooldownText.clear(reading.cooldowns[a.id]))"Simge eşleşti" else "Hazır doğrulanmadı")','a.name+": "+CooldownText.detail(reading.cooldowns[a.id],match,p.mode==Mode.MANUAL_R && a.kind==Kind.SKILL)+" / ham OCR: "+(reading.cooldowns[a.id]?.ifBlank{"boş"}?:"?")')
 # Preflight scans precisely the same enabled actions as the runtime.
 rep(k,'p.actions.filter{p.learn && it.enabled && !it.timed && CooldownText.supports(it.kind)}','p.actions.filter{p.learn && it.enabled && p.mode.allows(it.kind) && !it.timed && CooldownText.supports(it.kind)}')
