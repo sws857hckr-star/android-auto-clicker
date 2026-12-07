@@ -6,6 +6,7 @@ on:
     paths:
       - 'KnightSmartAssistant_RC15_KaynakKod.zip'
       - '.github/workflows/android.yml'
+      - 'rc16_patch.py'
 permissions:
   contents: read
 jobs:
@@ -36,6 +37,10 @@ jobs:
         run: |
           echo 'efb1394873d6640336a3423d312a1e5825e4be046ce7c5b3785bce6e156d8d8b  KnightSmartAssistant_RC15_KaynakKod.zip' | sha256sum -c -
           unzip -q KnightSmartAssistant_RC15_KaynakKod.zip -d source
+      - name: Apply RC16 source changes
+        run: |
+          cp rc16_patch.py source/rc16_patch.py
+          python3 source/rc16_patch.py
       - name: Test and build APK
         working-directory: source
         run: |
@@ -43,7 +48,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC15-APK
+          name: KnightSmartAssistant-RC16-APK
           path: source/dist/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
