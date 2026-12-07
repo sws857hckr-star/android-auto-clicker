@@ -89,7 +89,7 @@ rep(root/"tests/build_guard_test.py","versionName='1.0-rc28'","versionName='1.0-
 t=root/"tests/EngineTest.kt"
 rep(t,'    val manual=Engine(tp.copy(autoTarget=false),0)','''    val warriorR=fastR.copy(point=Point(.2,.2),reference=List(81){it})
     val warriorS=fastSkill.copy(point=Point(.7,.7),reference=List(81){it})
-    val warriorSaved=fastProfile.copy(mode=Mode.WARRIOR_RR,actions=listOf(warriorR,warriorS,mp,hp,target),learn=true)
+    val warriorSaved=fastProfile.copy(mode=Mode.WARRIOR_RR,pkg="example.game",width=320,height=100,actions=listOf(warriorR,warriorS,mp,hp,target),learn=true)
     val warriorRuntime=WarriorCombo.prepare(warriorSaved)
     val warriorPair=WarriorCombo.pair(warriorRuntime)!!
     val warrior=Engine(warriorRuntime,0)
