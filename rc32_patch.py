@@ -64,7 +64,7 @@ rep(k,'    private fun dp(value:Int)=(value*resources.displayMetrics.density+0.5
     }
     private fun dp(value:Int)=(value*resources.displayMetrics.density+0.5f).toInt()''')
 rep(k,'row.addView(btn("Ⅱ"){engine?.let{it.setManualPaused(!it.isManualPaused(),SystemClock.elapsedRealtime());say(if(it.isManualPaused())"Manuel mola" else "Devam")}})','row.addView(movementControl())')
-rep(k,'panel=null;status=null}', 'panel=null;status=null;movementButton=null}')
+rep(k,'panel=null;status=null;ocrStatus=null}', 'panel=null;status=null;ocrStatus=null;movementButton=null}')
 # Never inject another gesture while manually paused; safety checks remain.
 rep(k,'            if(fastGesture){scheduleFast();return}\n            val frame=fastFrame','''            if(fastGesture){scheduleFast();return}
             if(e.isManualPaused()){
