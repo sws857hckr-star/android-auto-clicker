@@ -7,6 +7,7 @@ on:
       - 'KnightSmartAssistant_RC15_KaynakKod.zip'
       - '.github/workflows/android.yml'
       - 'rc16_patch.py'
+      - 'rc17_patch.py'
 permissions:
   contents: read
 jobs:
@@ -41,6 +42,10 @@ jobs:
         run: |
           cp rc16_patch.py source/rc16_patch.py
           python3 source/rc16_patch.py
+      - name: Apply RC17 diagnostic changes
+        run: |
+          cp rc17_patch.py source/rc17_patch.py
+          python3 source/rc17_patch.py
       - name: Test and build APK
         working-directory: source
         run: |
@@ -48,7 +53,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC16-APK
+          name: KnightSmartAssistant-RC17-APK
           path: source/dist/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
