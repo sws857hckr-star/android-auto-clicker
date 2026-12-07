@@ -16,6 +16,7 @@ on:
       - 'rc23_patch.py'
       - 'rc24_patch.py'
       - 'rc25_patch.py'
+      - 'rc26_patch.py'
 permissions:
   contents: read
 jobs:
@@ -86,6 +87,10 @@ jobs:
         run: |
           cp rc25_patch.py source/rc25_patch.py
           python3 source/rc25_patch.py
+      - name: Apply RC26 foreground refresh
+        run: |
+          cp rc26_patch.py source/rc26_patch.py
+          python3 source/rc26_patch.py
       - name: Test and build APK
         working-directory: source
         run: |
@@ -93,7 +98,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC25-APK
+          name: KnightSmartAssistant-RC26-APK
           path: source/dist/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
