@@ -39,7 +39,9 @@ object WarriorCombo {
         val a=r.singleOrNull() ?:return null
         val b=s.singleOrNull() ?:return null
         if(a.id==b.id || a.point?.valid()!=true || b.point?.valid()!=true ||
-            a.reference.size!=81 || b.reference.size!=81 || a.point==b.point)return null
+            a.reference.size!=81 || b.reference.size!=81 || p.width<2 || p.height<2)return null
+        val x=a.point!!;val y=b.point!!
+        if(kotlin.math.round(x.x*(p.width-1))==kotlin.math.round(y.x*(p.width-1)) && kotlin.math.round(x.y*(p.height-1))==kotlin.math.round(y.y*(p.height-1)))return null
         return a to b
     }
     fun prepare(p:Profile):Profile {
@@ -105,6 +107,7 @@ rep(t,'    val manual=Engine(tp.copy(autoTarget=false),0)','''    val warriorR=f
     test("failed gesture resets warrior cycle",warrior.decide(noCooldownReading,200,100)==Decision.Tap(warriorPair.first))
     test("warrior never allows manual controls",!Mode.WARRIOR_RR.allows(Kind.HP) && !Mode.WARRIOR_RR.allows(Kind.MP) && !Mode.WARRIOR_RR.allows(Kind.TARGET))
     test("warrior rejects two skills",WarriorCombo.pair(warriorRuntime.copy(actions=warriorRuntime.actions+warriorS.copy(id="extra")))==null)
+    test("warrior rejects same screen pixel",WarriorCombo.pair(warriorRuntime.copy(actions=listOf(warriorR,warriorS.copy(point=warriorR.point))))==null)
     test("warrior rejects missing R sample",WarriorCombo.pair(warriorRuntime.copy(actions=listOf(warriorR.copy(reference=emptyList()),warriorS)))==null)
     test("warrior does not mutate saved profile",warriorSaved.actions.first()==warriorR && warriorSaved.learn && !warriorSaved.actions.first().timed)
     test("warrior runtime disables OCR and learning",warriorRuntime.textConfig==TextConfig() && !warriorRuntime.learn && !warriorRuntime.autoIntervals)
