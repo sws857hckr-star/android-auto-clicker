@@ -20,7 +20,7 @@ rep(root/"tests/build_guard_test.py","v=43; min=30; target=35","v=44; min=30; ta
 rep(root/"tests/build_guard_test.py","versionName='1.0-rc34'","versionName='1.0-rc35'")
 t=root/"tests/EngineTest.kt"
 rep(t,'    val manual=Engine(tp.copy(autoTarget=false),0)','''    for(mode in listOf(Mode.MANUAL_R,Mode.MANUAL_SKILL)){
-        val saved=valid.copy(mode=mode,barless=true,autoTarget=false,actions=listOf(valid.actions.single().copy(intervalMs=1000L)))
+        val saved=p.copy(pkg="example.game",width=320,height=100,mode=mode,barless=true,autoTarget=false,hp=null,mp=null,actions=listOf(skill.copy(reference=Vision.patch(full,pt),intervalMs=1000L)))
         val runtime=RogueTurbo.prepare(ArcherCombo.prepare(WarriorCombo.prepare(FastCalibration.prepare(saved))))
         val tuned=runtime.actions.single()
         test("RC35 $mode accepts turbo runtime profile",CalibrationCheck.validImport(runtime))
