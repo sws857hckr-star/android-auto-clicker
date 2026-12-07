@@ -24,6 +24,7 @@ on:
       - 'rc31_patch.py'
       - 'rc32_patch.py'
       - 'rc33_patch.py'
+      - 'rc34_patch.py'
 permissions:
   contents: read
 jobs:
@@ -127,6 +128,10 @@ jobs:
         run: |
           cp rc33_patch.py source/rc33_patch.py
           python3 source/rc33_patch.py
+      - name: Apply RC34 Rogue Turbo Combo
+        run: |
+          cp rc34_patch.py source/rc34_patch.py
+          python3 source/rc34_patch.py
       - name: Test and build APK
         working-directory: source
         run: |
@@ -134,7 +139,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC33-APK
+          name: KnightSmartAssistant-RC34-APK
           path: source/dist/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
