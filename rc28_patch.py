@@ -35,7 +35,15 @@ rep(k,'private fun scheduleFast(delay:Long=30L)','private fun scheduleFast(delay
 rep(k,'GestureDescription.StrokeDescription(Path().apply{moveTo(x,y)},0,40)','GestureDescription.StrokeDescription(Path().apply{moveTo(x,y)},0,25)')
 # Manual screen input can cancel a dispatched gesture. Never mark it successful;
 # require fresh visual evidence and let the user gesture finish before retrying.
-rep(k,'if(t==token && running){e.completed(d.action,SystemClock.elapsedRealtime(),false);stop("Dokunuş kesildi")}','''if(t==token && running){
+# Scope the replacement to fastStep, leaving the legacy gesture callback intact.
+def rep_fast(path,old,new):
+    s=path.read_text()
+    a=s.index("    private fun fastStep(){")
+    b=s.index("    private fun readText(",a)
+    chunk=s[a:b]
+    if chunk.count(old)!=1: raise RuntimeError("fastStep cancellation anchor mismatch")
+    path.write_text(s[:a]+chunk.replace(old,new)+s[b:])
+rep_fast(k,'if(t==token && running){e.completed(d.action,SystemClock.elapsedRealtime(),false);stop("Dokunuş kesildi")}','''if(t==token && running){
                                 e.completed(d.action,SystemClock.elapsedRealtime(),false)
                                 if(p.mode==Mode.MANUAL_SKILL){fastFrame=null;fastDecision="Manuel dokunuş • ekran yenileniyor";scheduleFast(150L)}
                                 else stop("Dokunuş kesildi")
