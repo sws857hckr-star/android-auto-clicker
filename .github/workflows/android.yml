@@ -8,6 +8,7 @@ on:
       - '.github/workflows/android.yml'
       - 'rc16_patch.py'
       - 'rc17_patch.py'
+      - 'rc18_patch.py'
 permissions:
   contents: read
 jobs:
@@ -46,6 +47,10 @@ jobs:
         run: |
           cp rc17_patch.py source/rc17_patch.py
           python3 source/rc17_patch.py
+      - name: Apply RC18 cooldown OCR changes
+        run: |
+          cp rc18_patch.py source/rc18_patch.py
+          python3 source/rc18_patch.py
       - name: Test and build APK
         working-directory: source
         run: |
@@ -53,7 +58,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC17-APK
+          name: KnightSmartAssistant-RC18-APK
           path: source/dist/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
