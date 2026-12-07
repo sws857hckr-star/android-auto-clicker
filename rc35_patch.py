@@ -8,7 +8,7 @@ def rep(path,old,new):
 # Accept the existing RC34 runtime-only skill interval in the same narrowly
 # scoped Rogue modes; leave every other validation rule and stored field intact.
 l=src/"Learning.kt"
-rep(l,'it.intervalMs in (if(it.kind==Kind.ATTACK)200L else 250L)..86400000','it.intervalMs in (when{it.kind==Kind.ATTACK->200L;it.kind==Kind.SKILL && RogueTurbo.active(p)->100L;else->250L})..86400000L')
+rep(l,'it.intervalMs in (if(it.kind==Kind.ATTACK)200L else 250L)..86400000L','it.intervalMs in (when{it.kind==Kind.ATTACK->200L;it.kind==Kind.SKILL && RogueTurbo.active(p)->100L;else->250L})..86400000L')
 m=src/"MainActivity.kt"
 d=src/"Diagnostics.kt"
 for path in (m,d):rep(path,"1.0 RC34","1.0 RC35")
