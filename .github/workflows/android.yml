@@ -18,6 +18,7 @@ on:
       - 'rc25_patch.py'
       - 'rc26_patch.py'
       - 'rc27_patch.py'
+      - 'rc28_patch.py'
 permissions:
   contents: read
 jobs:
@@ -96,6 +97,10 @@ jobs:
         run: |
           cp rc27_patch.py source/rc27_patch.py
           python3 source/rc27_patch.py
+      - name: Apply RC28 manual skill mode and timing
+        run: |
+          cp rc28_patch.py source/rc28_patch.py
+          python3 source/rc28_patch.py
       - name: Test and build APK
         working-directory: source
         run: |
@@ -103,7 +108,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC27-APK
+          name: KnightSmartAssistant-RC28-APK
           path: source/dist/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
