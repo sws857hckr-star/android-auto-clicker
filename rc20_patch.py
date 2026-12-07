@@ -21,7 +21,7 @@ rep(engine, '    // Conservative contiguous filled prefix; calibrate with a full
         return aa.indices.all{abs(aa[it]/pa-bb[it]/pb)<=.07}
     }
     // Conservative contiguous filled prefix; calibrate with a full, stationary bar.''')
-rep(engine,'val same=current.indices.map { distance(current[it],bar.reference[it]) < .17 }','val same=current.indices.map { barColorMatches(current[it],bar.reference[it]) }')
+rep(engine,'val same=current.indices.map { distance(current[it],bar.reference[it]) < .17 }','val same=current.indices.map { barColorMatches(bar.reference[it],current[it]) }')
 rep(engine,'    private var uncertainFrames = 0','''    private var uncertainFrames = 0
     var gaugeMisses=0; private set
     var gaugeNotice:String?=null; private set
@@ -97,8 +97,8 @@ rep(test,'    test("unknown HP stop",e.decide(Reading(null,90,all),100) is Decis
     val signalGuard=Engine(p.copy(signals=mapOf(Signal.DEAD to Marker(pt,emptyList(),emptyList()))),0)
     test("known stop signal overrides missing bars",signalGuard.decide(Reading(null,null,all,signals=mapOf(Signal.DEAD to Presence.PRESENT)),100)==Decision.Stop("Karakter ölümü"))''')
 rep(test,'    test("invalid bar",Vision.level(full,bar.copy(reference=emptyList()))==null)','''    test("invalid bar",Vision.level(full,bar.copy(reference=emptyList()))==null)
-    val brightBar=Bar(start,end,Vision.barSamples(SyntheticFrame(320,0xffff7700.toInt()),start,end))
-    test("same hue at lower brightness",Vision.level(SyntheticFrame(320,0xffaa5000.toInt()),brightBar)==100)
+    val brightBar=Bar(start,end,Vision.barSamples(SyntheticFrame(320,0xffffbb00.toInt()),start,end))
+    test("same hue at lower brightness",Vision.level(SyntheticFrame(320,0xffaa7d00.toInt()),brightBar)==100)
     test("dark background not promoted",Vision.level(SyntheticFrame(0),brightBar)==0)
     test("unrelated hue not promoted",Vision.level(SyntheticFrame(320,0xff00ccff.toInt()),brightBar)==0)
     val broken=object:Frame{
