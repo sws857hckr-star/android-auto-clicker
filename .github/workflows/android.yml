@@ -21,6 +21,7 @@ on:
       - 'rc28_patch.py'
       - 'rc29_patch.py'
       - 'rc30_patch.py'
+      - 'rc31_patch.py'
 permissions:
   contents: read
 jobs:
@@ -112,6 +113,10 @@ jobs:
         run: |
           cp rc30_patch.py source/rc30_patch.py
           python3 source/rc30_patch.py
+      - name: Apply RC31 isolated Archer mode
+        run: |
+          cp rc31_patch.py source/rc31_patch.py
+          python3 source/rc31_patch.py
       - name: Test and build APK
         working-directory: source
         run: |
@@ -119,7 +124,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC30-APK
+          name: KnightSmartAssistant-RC31-APK
           path: source/dist/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
