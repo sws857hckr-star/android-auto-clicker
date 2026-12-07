@@ -13,6 +13,7 @@ on:
       - 'rc20_patch.py'
       - 'rc21_patch.py'
       - 'rc22_patch.py'
+      - 'rc23_patch.py'
 permissions:
   contents: read
 jobs:
@@ -71,6 +72,10 @@ jobs:
         run: |
           cp rc22_patch.py source/rc22_patch.py
           python3 source/rc22_patch.py
+      - name: Apply RC23 OCR and combo changes
+        run: |
+          cp rc23_patch.py source/rc23_patch.py
+          python3 source/rc23_patch.py
       - name: Test and build APK
         working-directory: source
         run: |
@@ -78,7 +83,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC22-APK
+          name: KnightSmartAssistant-RC23-APK
           path: source/dist/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
