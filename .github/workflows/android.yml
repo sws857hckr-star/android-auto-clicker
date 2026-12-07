@@ -102,6 +102,7 @@ jobs:
         run: |
           cp rc28_patch.py source/rc28_patch.py
           python3 source/rc28_patch.py
+      # RC29 build retry: same source and configuration
       - name: Apply RC29 isolated Warrior combo
         run: |
           cp rc29_patch.py source/rc29_patch.py
