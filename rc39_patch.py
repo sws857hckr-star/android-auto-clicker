@@ -87,12 +87,14 @@ rep(k,'val gesture=GestureDescription.Builder().addStroke(GestureDescription.Str
                     }
                     val gesture=GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path,0,25)).build()''')
 d=src/"Diagnostics.kt"
-# The overlay guard's action line changed in earlier patches. Insert before its
-# stable target-marker check instead of replacing the action line.
-rep(d,'        p.targetMarker?.let{check("Hedef",area(it.point,it.point,radius))}', '''        if(p.mode==Mode.ROGUE_MOVE)RogueMove.center(p)?.let{c->
+# Preserve the existing target marker guard, including RC28's manualCombat predicate.
+diag=d.read_text()
+anchors=[line for line in diag.splitlines() if 'check("Hedef",area(it.point,it.point,radius))' in line]
+if len(anchors)!=1: raise RuntimeError("Expected one existing target marker overlay check")
+rep(d,anchors[0],'''        if(p.mode==Mode.ROGUE_MOVE)RogueMove.center(p)?.let{c->
             for(a in p.actions.filter{it.enabled && it.kind in setOf(Kind.MOVE_FORWARD,Kind.MOVE_BACK)})a.point?.let{check(a.name+" hareket yolu",area(c,it,1.0))}
         }
-        p.targetMarker?.let{check("Hedef",area(it.point,it.point,radius))}''')
+'''+anchors[0])
 for path in (m,d):rep(path,"1.0 RC38","1.0 RC39")
 rep(root/"app/build.gradle.kts",'versionCode = 47; versionName = "1.0-rc38"','versionCode = 48; versionName = "1.0-rc39"')
 rep(root/"scripts/build-apk.sh","versionCode='47' versionName='1\\.0-rc38'","versionCode='48' versionName='1\\.0-rc39'")
