@@ -37,6 +37,7 @@ on:
       - 'rc44_patch.py'
       - 'rc45_patch.py'
       - 'rc46_patch.py'
+      - 'rc47_patch.py'
 permissions:
   contents: read
 jobs:
@@ -201,6 +202,10 @@ jobs:
         run: |
           cp rc46_patch.py source/rc46_patch.py
           python3 source/rc46_patch.py
+      - name: Apply RC47 requested keyboard defaults
+        run: |
+          cp rc47_patch.py source/rc47_patch.py
+          python3 source/rc47_patch.py
       - name: Verify source and run unit tests
         working-directory: source
         run: |
@@ -237,7 +242,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC46-APK
+          name: KnightSmartAssistant-RC47-APK
           path: source/dist/
           if-no-files-found: error
       - name: Remove temporary signing key
