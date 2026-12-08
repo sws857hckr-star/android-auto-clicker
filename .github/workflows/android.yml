@@ -29,6 +29,7 @@ on:
       - 'rc36_patch.py'
       - 'rc37_patch.py'
       - 'rc38_patch.py'
+      - 'rc39_patch.py'
 permissions:
   contents: read
 jobs:
@@ -152,6 +153,15 @@ jobs:
         run: |
           cp rc38_patch.py source/rc38_patch.py
           python3 source/rc38_patch.py
+      - name: Apply RC39 Rogue movement combo
+        run: |
+          cp rc39_patch.py source/rc39_patch.py
+          python3 source/rc39_patch.py
+      - name: Verify source and run unit tests
+        working-directory: source
+        run: |
+          python3 tests/build_guard_test.py
+          gradle --no-daemon :app:testDebugUnitTest :app:lintDebug
       - name: Load permanent signing key
         env:
           KNIGHT_SIGNING_BUNDLE: ${{ secrets.KNIGHT_SIGNING_BUNDLE }}
@@ -183,7 +193,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC38-APK
+          name: KnightSmartAssistant-RC39-APK
           path: source/dist/
           if-no-files-found: error
       - name: Remove temporary signing key
