@@ -40,6 +40,7 @@ on:
       - 'rc47_patch.py'
       - 'rc48_patch.py'
       - 'rc49_patch.py'
+      - 'rc50_patch.py'
 permissions:
   contents: read
 jobs:
@@ -216,6 +217,10 @@ jobs:
         run: |
           cp rc49_patch.py source/rc49_patch.py
           python3 source/rc49_patch.py
+      - name: Apply RC50 camera center
+        run: |
+          cp rc50_patch.py source/rc50_patch.py
+          python3 source/rc50_patch.py
       - name: Verify source and run unit tests
         working-directory: source
         run: |
@@ -252,7 +257,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC49-APK
+          name: KnightSmartAssistant-RC50-APK
           path: source/dist/
           if-no-files-found: error
       - name: Remove temporary signing key
