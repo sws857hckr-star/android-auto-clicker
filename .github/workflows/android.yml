@@ -38,6 +38,7 @@ on:
       - 'rc45_patch.py'
       - 'rc46_patch.py'
       - 'rc47_patch.py'
+      - 'rc47_patch.py'
 permissions:
   contents: read
 jobs:
@@ -203,6 +204,10 @@ jobs:
           cp rc46_patch.py source/rc46_patch.py
           python3 source/rc46_patch.py
       - name: Apply RC47 requested keyboard defaults
+        run: |
+          cp rc47_patch.py source/rc47_patch.py
+          python3 source/rc47_patch.py
+      - name: Apply RC47 keyboard number mapping
         run: |
           cp rc47_patch.py source/rc47_patch.py
           python3 source/rc47_patch.py
