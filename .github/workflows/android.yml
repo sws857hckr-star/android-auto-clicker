@@ -27,6 +27,7 @@ on:
       - 'rc34_patch.py'
       - 'rc35_patch.py'
       - 'rc36_patch.py'
+      - 'rc37_patch.py'
 permissions:
   contents: read
 jobs:
@@ -142,6 +143,10 @@ jobs:
         run: |
           cp rc36_patch.py source/rc36_patch.py
           python3 source/rc36_patch.py
+      - name: Apply RC37 Warrior fixed potion sequence
+        run: |
+          cp rc37_patch.py source/rc37_patch.py
+          python3 source/rc37_patch.py
       - name: Test and build APK
         working-directory: source
         run: |
@@ -149,7 +154,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC36-APK
+          name: KnightSmartAssistant-RC37-APK
           path: source/dist/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
