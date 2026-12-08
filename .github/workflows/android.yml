@@ -28,6 +28,7 @@ on:
       - 'rc35_patch.py'
       - 'rc36_patch.py'
       - 'rc37_patch.py'
+      - 'rc38_patch.py'
 permissions:
   contents: read
 jobs:
@@ -147,6 +148,34 @@ jobs:
         run: |
           cp rc37_patch.py source/rc37_patch.py
           python3 source/rc37_patch.py
+      - name: Apply RC38 persistent signing transition
+        run: |
+          cp rc38_patch.py source/rc38_patch.py
+          python3 source/rc38_patch.py
+      - name: Load permanent signing key
+        env:
+          KNIGHT_SIGNING_BUNDLE: ${{ secrets.KNIGHT_SIGNING_BUNDLE }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, pathlib, re
+          try:
+              bundle=json.loads(os.environ["KNIGHT_SIGNING_BUNDLE"])
+              password=bundle["password"]
+              if not re.fullmatch(r"[A-Za-z0-9_-]{48}",password): raise ValueError()
+              encoded=bundle["keystore_b64"]
+              key=base64.b64decode(encoded,validate=True)
+              if len(key)<512: raise ValueError()
+          except Exception:
+              raise SystemExit("Permanent signing secret missing or invalid: KNIGHT_SIGNING_BUNDLE") from None
+          print("::add-mask::"+password)
+          print("::add-mask::"+encoded)
+          path=pathlib.Path(os.environ["RUNNER_TEMP"])/"knight-permanent.jks"
+          path.write_bytes(key)
+          path.chmod(0o600)
+          values={"KNIGHT_KEYSTORE":str(path),"KNIGHT_STORE_PASSWORD":password,"KNIGHT_KEY_ALIAS":"knight","KNIGHT_KEY_PASSWORD":password,"KNIGHT_CERT_SHA256":"738bfde02a2ee7d08ac0cf1066619cb5c69b5ede0d94db9d0b756e51db2c23dc"}
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              for k,v in values.items(): f.write(k+"="+v+"\n")
+          PY
       - name: Test and build APK
         working-directory: source
         run: |
@@ -154,9 +183,12 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC37-APK
+          name: KnightSmartAssistant-RC38-APK
           path: source/dist/
           if-no-files-found: error
+      - name: Remove temporary signing key
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/knight-permanent.jks"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
