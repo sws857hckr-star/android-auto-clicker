@@ -42,6 +42,7 @@ on:
       - 'rc49_patch.py'
       - 'rc50_patch.py'
       - 'rc51_patch.py'
+      - 'rc52_patch.py'
 permissions:
   contents: read
 jobs:
@@ -226,6 +227,10 @@ jobs:
         run: |
           cp rc51_patch.py source/rc51_patch.py
           python3 source/rc51_patch.py
+      - name: Apply RC52 unified keyboard multitouch
+        run: |
+          cp rc52_patch.py source/rc52_patch.py
+          python3 source/rc52_patch.py
       - name: Verify source and run unit tests
         working-directory: source
         run: |
@@ -262,7 +267,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC51-APK
+          name: KnightSmartAssistant-RC52-APK
           path: source/dist/
           if-no-files-found: error
       - name: Remove temporary signing key
