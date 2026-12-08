@@ -36,6 +36,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Check permanent signing secret presence
+        env:
+          KNIGHT_SIGNING_BUNDLE: ${{ secrets.KNIGHT_SIGNING_BUNDLE }}
+        run: |
+          if [[ -n "$KNIGHT_SIGNING_BUNDLE" ]]; then
+            echo "Permanent signing secret is present."
+          else
+            echo "::warning::Permanent signing secret is absent; signed APK cannot be produced."
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
