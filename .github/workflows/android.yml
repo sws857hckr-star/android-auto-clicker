@@ -30,6 +30,7 @@ on:
       - 'rc37_patch.py'
       - 'rc38_patch.py'
       - 'rc39_patch.py'
+      - 'rc40_patch.py'
 permissions:
   contents: read
 jobs:
@@ -166,6 +167,10 @@ jobs:
         run: |
           cp rc39_patch.py source/rc39_patch.py
           python3 source/rc39_patch.py
+      - name: Apply RC40 movement mana fix
+        run: |
+          cp rc40_patch.py source/rc40_patch.py
+          python3 source/rc40_patch.py
       - name: Verify source and run unit tests
         working-directory: source
         run: |
@@ -202,7 +207,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC39-APK
+          name: KnightSmartAssistant-RC40-APK
           path: source/dist/
           if-no-files-found: error
       - name: Remove temporary signing key
