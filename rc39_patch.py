@@ -101,6 +101,8 @@ rep(root/"scripts/build-apk.sh","versionCode='47' versionName='1\\.0-rc38'","ver
 rep(root/"tests/build_guard_test.py","v=47; min=30; target=35","v=48; min=30; target=35")
 rep(root/"tests/build_guard_test.py","versionName='1.0-rc38'","versionName='1.0-rc39'")
 t=root/"tests/EngineTest.kt"
+# Preserve the original FARM contract for every original kind; new joystick kinds are exclusive to ROGUE_MOVE.
+rep(t,'test("farm allows all",Kind.values().all{Mode.FARM.allows(it)})','test("farm allows all original kinds",Kind.values().filterNot{RogueMove.isMovement(it)}.all{Mode.FARM.allows(it)} && Kind.values().filter{RogueMove.isMovement(it)}.none{Mode.FARM.allows(it)})')
 rep(t,'    val manual=Engine(tp.copy(autoTarget=false),0)','''    val rmCenter=Action("move_center","Joystick merkez",Kind.MOVE_CENTER,true,point=Point(.1,.5),reference=List(81){it})
     val rmForward=rmCenter.copy(id="move_forward",kind=Kind.MOVE_FORWARD,point=Point(.1,.3))
     val rmBack=rmCenter.copy(id="move_back",kind=Kind.MOVE_BACK,point=Point(.1,.7))
