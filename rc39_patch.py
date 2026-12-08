@@ -35,9 +35,9 @@ with e.open("a") as f:
 object RogueMove {
     fun isMovement(k:Kind)=k in setOf(Kind.MOVE_CENTER,Kind.MOVE_FORWARD,Kind.MOVE_BACK)
     fun addControls(p:Profile):Profile {
-        val defs=listOf(Action("move_center","Joystick merkez",Kind.MOVE_CENTER,timed=true),
-            Action("move_forward","Joystick ileri",Kind.MOVE_FORWARD,timed=true),
-            Action("move_back","Joystick geri",Kind.MOVE_BACK,timed=true))
+        val defs=listOf(Action("move_center","Joystick merkez",Kind.MOVE_CENTER,enabled=true,timed=true),
+            Action("move_forward","Joystick ileri",Kind.MOVE_FORWARD,enabled=true,timed=true),
+            Action("move_back","Joystick geri",Kind.MOVE_BACK,enabled=true,timed=true))
         return p.copy(mode=Mode.ROGUE_MOVE,actions=p.actions+defs.filter{d->p.actions.none{it.id==d.id}})
     }
     fun center(p:Profile)=p.actions.singleOrNull{it.enabled && it.kind==Kind.MOVE_CENTER}?.point
@@ -87,10 +87,12 @@ rep(k,'val gesture=GestureDescription.Builder().addStroke(GestureDescription.Str
                     }
                     val gesture=GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path,0,25)).build()''')
 d=src/"Diagnostics.kt"
-rep(d,'        for(a in p.actions.filter{it.enabled && p.mode.allows(it.kind)})a.point?.let{check(a.name,area(it,it,if(a.timed)1.0 else radius))}','''        for(a in p.actions.filter{it.enabled && p.mode.allows(it.kind)})a.point?.let{check(a.name,area(it,it,if(a.timed)1.0 else radius))}
-        if(p.mode==Mode.ROGUE_MOVE)RogueMove.center(p)?.let{c->
+# The overlay guard's action line changed in earlier patches. Insert before its
+# stable target-marker check instead of replacing the action line.
+rep(d,'        p.targetMarker?.let{check("Hedef",area(it.point,it.point,radius))}', '''        if(p.mode==Mode.ROGUE_MOVE)RogueMove.center(p)?.let{c->
             for(a in p.actions.filter{it.enabled && it.kind in setOf(Kind.MOVE_FORWARD,Kind.MOVE_BACK)})a.point?.let{check(a.name+" hareket yolu",area(c,it,1.0))}
-        }''')
+        }
+        p.targetMarker?.let{check("Hedef",area(it.point,it.point,radius))}''')
 for path in (m,d):rep(path,"1.0 RC38","1.0 RC39")
 rep(root/"app/build.gradle.kts",'versionCode = 47; versionName = "1.0-rc38"','versionCode = 48; versionName = "1.0-rc39"')
 rep(root/"scripts/build-apk.sh","versionCode='47' versionName='1\\.0-rc38'","versionCode='48' versionName='1\\.0-rc39'")
