@@ -38,6 +38,7 @@ on:
       - 'rc45_patch.py'
       - 'rc46_patch.py'
       - 'rc47_patch.py'
+      - 'rc48_patch.py'
 permissions:
   contents: read
 jobs:
@@ -206,6 +207,10 @@ jobs:
         run: |
           cp rc47_patch.py source/rc47_patch.py
           python3 source/rc47_patch.py
+      - name: Apply RC48 continuous WASD hold
+        run: |
+          cp rc48_patch.py source/rc48_patch.py
+          python3 source/rc48_patch.py
       - name: Verify source and run unit tests
         working-directory: source
         run: |
@@ -242,7 +247,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC47-APK
+          name: KnightSmartAssistant-RC48-APK
           path: source/dist/
           if-no-files-found: error
       - name: Remove temporary signing key
