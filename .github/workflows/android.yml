@@ -45,6 +45,7 @@ on:
       - 'rc52_patch.py'
       - 'rc53_patch.py'
       - 'rc54_patch.py'
+      - 'rc55_patch.py'
 permissions:
   contents: read
 jobs:
@@ -241,6 +242,10 @@ jobs:
         run: |
           cp rc54_patch.py source/rc54_patch.py
           python3 source/rc54_patch.py
+      - name: Apply RC55 hide floating panel
+        run: |
+          cp rc55_patch.py source/rc55_patch.py
+          python3 source/rc55_patch.py
       - name: Verify source and run unit tests
         working-directory: source
         run: |
@@ -277,7 +282,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC54-APK
+          name: KnightSmartAssistant-RC55-APK
           path: source/dist/
           if-no-files-found: error
       - name: Remove temporary signing key
