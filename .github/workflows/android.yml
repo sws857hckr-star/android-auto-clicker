@@ -47,6 +47,7 @@ on:
       - 'rc54_patch.py'
       - 'rc55_patch.py'
       - 'rc56_patch.py'
+      - 'rc57_patch.py'
 permissions:
   contents: read
 jobs:
@@ -251,6 +252,10 @@ jobs:
         run: |
           cp rc56_patch.py source/rc56_patch.py
           python3 source/rc56_patch.py
+      - name: Apply RC57 adjustable chat delay
+        run: |
+          cp rc57_patch.py source/rc57_patch.py
+          python3 source/rc57_patch.py
       - name: Verify source and run unit tests
         working-directory: source
         run: |
@@ -287,7 +292,7 @@ jobs:
           bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: KnightSmartAssistant-RC56-APK
+          name: KnightSmartAssistant-RC57-APK
           path: source/dist/
           if-no-files-found: error
       - name: Remove temporary signing key
